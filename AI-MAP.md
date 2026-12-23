@@ -66,6 +66,19 @@ fails on rotten references), so trust it over any list here.
 3. **One change at a time**, then verify.
 4. **After structural changes** - add a changelog line and run the hub backup.
 
+## Wiring a machine (one command)
+
+Every OpenCode instance can consume this file; on the hub, wire any machine with:
+
+    python3 /share/tools/ai-map-wire.py            # all known machines
+    python3 /share/tools/ai-map-wire.py vm fluffy  # or specific ones
+    python3 /share/tools/ai-map-wire.py --file /path/to/opencode.json
+    python3 /share/tools/ai-map-wire.py --ssh host:/path/to/opencode.jsonc
+
+It edits the `instructions` array in place (JSONC comments preserved), backs the
+file up as `.bak-aimap`, validates the result and is idempotent. A machine becomes
+permanent by adding one entry to its `MACHINES` table.
+
 ## Keeping this file fresh
 
 Source of truth: `github.com/ServerReset/homelab-ai-map`. Consumers fetch the
