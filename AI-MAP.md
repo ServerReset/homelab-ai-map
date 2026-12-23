@@ -66,6 +66,13 @@ fails on rotten references), so trust it over any list here.
 3. **One change at a time**, then verify.
 4. **After structural changes** - add a changelog line and run the hub backup.
 
+5. **Pairing links** - a pairing link connects a browser or app to an
+   OpenCode server, and only that server can mint one: run `opencode pair`
+   on it (`--url <address>` puts a reachable address in the link, `--remote`
+   tunnels it). Links are single-use and expire in 5 minutes. If you cannot
+   authenticate to the server, ask for its password or SSH access - never
+   scan the network or guess credentials.
+
 ## Wiring a machine (one command)
 
 Every OpenCode instance can consume this file; on the hub, wire any machine with:
